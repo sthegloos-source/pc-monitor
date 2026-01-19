@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pc-monitor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      - key: PC_MAC_ADDRESS
+        sync: false
+      - key: ROUTER_PUBLIC_IP
+        sync: false
